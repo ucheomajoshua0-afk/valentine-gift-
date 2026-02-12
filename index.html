@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Blessing</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #b76e79; /* Rose Gold */
+            --accent-color: #8e4048;   /* Deep Rose */
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            /* elegant subtle gradient background */
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- SHARED STYLES --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            text-align: center;
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* --- LOGIN SCREEN --- */
+        #login-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            background: rgba(0,0,0,0.05); /* Slight overlay */
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px 20px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            transition: border 0.3s;
+            outline: none;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(183, 110, 121, 0.2);
+        }
+
+        button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 15px rgba(142, 64, 72, 0.3);
+        }
+
+        button:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- SURPRISE SCREEN (The Letter) --- */
+        #surprise-screen {
+            display: none; /* Hidden initially */
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+        }
+
+        .letter-card {
+            width: 85%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto; /* Scrollable */
+            background: #fffafa; /* Off-white paper color */
+            padding: 30px;
+            border-radius: 5px; /* Sharp corners for paper look */
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 1s forwards 0.5s; /* Delay start slightly */
+        }
+
+        /* Paper texture lines */
+        .letter-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 5px;
+            background: var(--primary-color);
+        }
+
+        .highlight {
+            display: block;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-style: italic;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent-color);
+        }
+
+        /* Scrollbar styling for elegance */
+        .letter-card::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-card::-webkit-scrollbar-thumb {
+            background-color: #e0e0e0;
+            border-radius: 10px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            background-color: var(--accent-color);
+            display: inline-block;
+            height: 20px;
+            width: 20px;
+            transform: rotate(-45deg);
+            animation: float 5s ease-in infinite;
+            opacity: 0.6;
+            z-index: 1;
+            pointer-events: none; /* Let clicks pass through */
+        }
+        .heart:before, .heart:after {
+            content: "";
+            background-color: inherit;
+            border-radius: 50%;
+            height: 20px;
+            position: absolute;
+            width: 20px;
+        }
+        .heart:before { top: -10px; left: 0; }
+        .heart:after { left: 10px; top: 0; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(-45deg) scale(0.5); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) rotate(-45deg) scale(1.2); opacity: 0; }
+        }
+        
+        /* Shake animation for wrong password */
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="glass-panel" id="login-box">
+            <h2>♥ Restricted Access ♥</h2>
+            <p style="margin-bottom: 20px;">This page is protected for one special person.</p>
+            
+            <input type="password" id="password-input" placeholder="Enter the secret code..." />
+            <br>
+            <button onclick="checkPassword()">Unlock</button>
+            
+            <p id="error-message" style="color: #d9534f; font-size: 0.8rem; margin-top: 15px; display: none;">
+                Incorrect password. Hint: "my love"
+            </p>
+        </div>
+    </div>
+
+    <div id="surprise-screen">
+        <div class="letter-card">
+            <h1>Dearest Blessing,</h1>
+            
+            <p>They say that love is a journey, but standing here with you today, I realize that love is actually the feeling of finally being home.</p>
+            
+            <p>On this Valentine’s Day, I don’t just want to tell you how much I love you—though I could spend a lifetime doing that—I want to speak a blessing over us and the life we are building together.</p>
+
+            <span class="highlight">My blessing for you</span>
+            <p>May your heart always be as light as you make mine feel. May your path be cleared of obstacles, and may you always find the strength to chase the dreams that set your soul on fire.</p>
+
+            <span class="highlight">My blessing for us</span>
+            <p>May our laughter always be louder than our arguments. May our trust grow deeper with every passing season, and may we never lose the magic in the quiet moments—the way we hold hands, the way we look at each other, and the way we choose one another every single day.</p>
+
+            <div class="signature">
+                You are my greatest adventure and my greatest peace.<br>
+                Happy Valentine’s Day, My Love.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const SECRET_PASS = "my love"; 
+        // ---------------------
+
+        function checkPassword() {
+            var input = document.getElementById("password-input").value;
+            var loginBox = document.getElementById("login-box");
+            
+            if (input.toLowerCase().trim() === SECRET_PASS) {
+                
+                // 1. Fade out login
+                document.getElementById("login-screen").style.opacity = "0";
+                
+                // 2. Wait and switch screens
+                setTimeout(() => {
+                    document.getElementById("login-screen").style.display = "none";
+                    document.getElementById("surprise-screen").style.display = "flex";
+                    
+                    // Start Hearts
+                    startHeartRain();
+                }, 800);
+
+            } else {
+                // Wrong Password - Add Shake Effect
+                loginBox.classList.add("shake");
+                document.getElementById("error-message").style.display = "block";
+                
+                // Remove shake class after animation finishes so it can shake again
+                setTimeout(() => {
+                    loginBox.classList.remove("shake");
+                }, 500);
+            }
+        }
+
+        function startHeartRain() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.style.left = Math.random() * 100 + "vw"; 
+                // Randomize colors: Deep Red, Pink, and Gold
+                const colors = ["#8e4048", "#b76e79", "#d4af37"];
+                heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                heart.style.animationDuration = Math.random() * 3 + 3 + "s"; // Slower, more elegant
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, 6000);
+            }, 400); // Less frequent for a cleaner look
+        }
+    </script>
+</body>
+</html>
